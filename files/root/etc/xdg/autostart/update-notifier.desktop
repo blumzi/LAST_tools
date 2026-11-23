@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=update-notifier (disabled by last-tool)
+Exec=/bin/true
+Hidden=true
+X-GNOME-Autostart-enabled=false
