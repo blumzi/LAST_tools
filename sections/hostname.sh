@@ -146,6 +146,7 @@ function hostname_check() {
 #  Valid names are:
 #    last0: master
 #    lastXXY: where XX (mount id) is 01..12 and Y (side id) is 'e' or 'w'
+#    last21e, last21w: PAST
 #
 function hostname_is_valid() {
     local name="${1}"
@@ -171,6 +172,10 @@ function hostname_is_valid() {
         return 0    # dummy for testing
     fi
 
+    if (( mount_id == 21 )); then
+        return 0    # PAST
+    fi
+
     (( mount_id < 1 || mount_id > 12 )) && return 1
 
     return 0
@@ -183,6 +188,7 @@ function hostname_policy() {
     - last{01..12}{e|w} for each of the 12 mounts, where 'e' and 'w' denote the East 
        and the West machines respectively
     - last0 is the LAST master machine
+    - last21e and last21w are the PAST machines
     - pswitch{01..12}{e|w} for the IP controlled power switches (two per mount)
 
     We currently do not use a dynamic name service (DNS) so the machine names are statically
