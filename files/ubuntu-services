@@ -20,8 +20,11 @@ owftpd
 owhttpd
 owserver
 
-# apt daily upgrade
+# apt daily upgrade.  The .timer units are what actually start
+#  /usr/bin/unattended-upgrade; masking only the services does not stop it.
 apt-daily-upgrade
 apt-daily
+apt-daily-upgrade.timer
+apt-daily.timer
 
 unattended-upgrades
